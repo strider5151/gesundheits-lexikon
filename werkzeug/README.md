@@ -64,7 +64,7 @@ Schlüssel ist der `key` des Eintrags (z. B. `yt:VIDEOID` oder `web:URL`), Wert 
 
 ## Bilder und Infografiken
 
-Bilder kommen aus dem Medien-Teil des Exports. Sie wurden per Texterkennung (OCR) gelesen, private Fotos aussortiert und Titel/Kategorie von Claude vergeben. Das ist ein betreuter Schritt, kein Skript: neue Bilder als Einträge in `daten/bilder_eintraege.json` ergänzen, die Dateien nach `privat/offline_medien/bilder/` (groß, max. 1600 px) und `privat/offline_medien/thumbs/` (klein, max. 480 px) legen – nicht ins Repo. Den abgelesenen Bildtext (`s`) lässt `seite_bauen.py` aus `data.js` weg.
+Bilder kommen aus dem Medien-Teil des Exports. Sie wurden per Texterkennung (OCR) gelesen, private Fotos aussortiert und Titel/Kategorie von Claude vergeben. Das ist ein betreuter Schritt, kein Skript: neue Bilder als Einträge in `daten/bilder_eintraege.json` ergänzen, die Dateien nach `privat/offline_medien/bilder/` (groß, max. 1600 px) und `privat/offline_medien/thumbs/` (klein, max. 480 px) legen – nicht ins Repo. Den abgelesenen Bildtext (Feld `s`) nicht in diese Datei schreiben – sie ist öffentlich (Urheberrecht); `seite_bauen.py` lässt ihn sicherheitshalber auch aus `data.js` weg.
 
 ### Instagram-Rahmen abschneiden
 

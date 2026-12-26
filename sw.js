@@ -3,7 +3,7 @@
    Bilder/Vorschaubilder/Transkripte: aus dem Speicher, sonst Netz (werden beim Ansehen gespeichert). */
 // WICHTIG: Cache-Namen NIE ändern – darin liegt die Offline-Version der Nutzer (Bilder, Transkripte).
 const CORE = "lex-core-v1", MEDIA = "lex-media-v1", TEXT = "lex-text-v1";
-const CORE_FILES = ["./", "data.js?v=202612261915", "hilfe.js?v=202612261915", "manifest.webmanifest", "icons/icon-192.png", "icons/favicon-32.png", "icons/icon.svg"];
+const CORE_FILES = ["./", "data.js?v=202612261950", "hilfe.js?v=202612261950", "manifest.webmanifest", "icons/icon-192.png", "icons/favicon-32.png", "icons/icon.svg"];
 
 self.addEventListener("install", ev => {
   // cache:"reload" – sonst kann der Browser-Zwischenspeicher eine alte Seite liefern
