@@ -38,7 +38,8 @@ Voraussetzung: Python 3 mit `pip install pillow`. Der Sammler richtet sich beim 
    ```
    python klassifizieren.py          # ordnet Bereich + Kategorie zu  -> daten/eintraege.json
    python korrekturen_anwenden.py    # wendet manuelle Korrekturen an -> daten/eintraege_final.json
-   python seite_bauen.py             # data.js, thumbs/, transkripte/ der Webseite (zählt auch die Version hoch)
+   python seite_bauen.py             # data.js der Webseite (zählt auch die Version hoch); Medien nur nach privat/
+                                     # ohne neue Inhalte: --gleicher-stand (Datum „Stand“ bleibt)
    python hilfe_inhalt.py            # hilfe.js (Soforthilfe-Seiten)
    ```
 6. **Tote Links aussortieren:** `links_pruefen.bat` (Doppelklick, im Ordner `werkzeug`) prüft alle YouTube-Videos und Webseiten. Gelöschte, private oder verschwundene landen in `daten/tote_links.json` und werden beim nächsten `seite_bauen.py` weggelassen. Kommt ein Link zurück, wird er beim nächsten Prüfen wieder aufgenommen. Dauert ca. 10–15 Minuten. Nur auf dem PC ausführen (braucht normales Internet).
@@ -63,7 +64,7 @@ Schlüssel ist der `key` des Eintrags (z. B. `yt:VIDEOID` oder `web:URL`), Wert 
 
 ## Bilder und Infografiken
 
-Bilder kommen aus dem Medien-Teil des Exports. Sie wurden per Texterkennung (OCR) gelesen, private Fotos aussortiert und Titel/Kategorie von Claude vergeben. Das ist ein betreuter Schritt, kein Skript: neue Bilder als Einträge in `daten/bilder_eintraege.json` ergänzen, die Dateien nach `bilder/` (groß, max. 1600 px) und `thumbs/` (klein, max. 480 px) legen.
+Bilder kommen aus dem Medien-Teil des Exports. Sie wurden per Texterkennung (OCR) gelesen, private Fotos aussortiert und Titel/Kategorie von Claude vergeben. Das ist ein betreuter Schritt, kein Skript: neue Bilder als Einträge in `daten/bilder_eintraege.json` ergänzen, die Dateien nach `privat/offline_medien/bilder/` (groß, max. 1600 px) und `privat/offline_medien/thumbs/` (klein, max. 480 px) legen – nicht ins Repo. Den abgelesenen Bildtext (Feld `s`) nicht in diese Datei schreiben – sie ist öffentlich (Urheberrecht); `seite_bauen.py` lässt ihn sicherheitshalber auch aus `data.js` weg.
 
 ### Instagram-Rahmen abschneiden
 
@@ -74,15 +75,19 @@ Bilder kommen aus dem Medien-Teil des Exports. Sie wurden per Texterkennung (OCR
 - `manifest.webmanifest` + `icons/` machen die Seite installierbar (grünes Herz mit Lupe). Quelle des Symbols: `icons/icon.svg`.
 - `sw.js` (Service Worker) speichert Seite, Daten und Soforthilfe für offline; Bilder, Vorschaubilder und Transkripte werden beim Ansehen gespeichert (max. ca. 900 Bilder). Favoriten-Bilder werden automatisch vorgeladen.
 - Online wird immer zuerst die neue Version geladen (nach 4 s Wartezeit notfalls die gespeicherte). `seite_bauen.py` zählt die Version in `index.html` und `sw.js` hoch, damit Handys die neuen Daten sicher holen.
-- Wird `sw.js` grundlegend geändert, die Cache-Namen oben in der Datei (`lex-core-v1` usw.) hochzählen.
+- Die Cache-Namen in `sw.js` (`lex-core-v1` usw.) **nie** ändern, auch nicht bei größeren Umbauten – sonst löschen die Handys ihre Offline-Version. Alte `data.js`/`hilfe.js` räumt der Service Worker selbst weg.
 
 ## Soforthilfe
 
-Alle 44 Themen stehen in `skripte/hilfe_inhalt.py` (ein Block pro Beschwerde). Text ändern, `python hilfe_inhalt.py` ausführen, pushen.
+Alle 44 Themen stehen in `skripte/hilfe_inhalt.py` (ein Block pro Beschwerde). Text ändern, `python hilfe_inhalt.py` ausführen (zählt die Version hoch), pushen.
+
+Punkte unter `arzt`, die „sofort“ oder „112“ enthalten, erscheinen automatisch ganz oben im roten Kasten „Sofort handeln bei“. Die Nummern 112, 116 117 und die Telefonseelsorge werden von selbst antippbar.
 
 ## Hinweise für Claude
 
 - `index.html` ist handgeschrieben (Vanilla-JS, Hash-Routing); `data.js` und `hilfe.js` werden erzeugt.
-- Einträge in `data.js`: `id, t` (video/article/book/image), `a` (health/spirit/numer), `c` (Kategorien), `ti, d, u, do, ch, du, l, im, tr, kp, dt, g, n, tg, s, k, yt, sh`.
+- Einträge in `data.js`: `id, al` (frühere ids zusammengefasster Doppel), `t` (video/article/book/image), `a` (health/spirit/numer), `c` (Kategorien), `ti, d, u, do, ch, du, l, im, tr, kp, dt, g, n, tg, k, yt, sh`.
+- Selbst anpassbar: `CONFIG` am Anfang des Scripts in `index.html` (Version, Link, Einträge je Seite, Soforthilfe-Themen auf der Startseite). Bei Änderungen Version dort und im Kommentar ganz oben hochzählen.
+- Ohne gespeicherte Offline-Version setzt die App die Klasse `nomedia` (kompakte Karten, kein Bilder-Menü, kein Transkript-Bereich).
 - Transkripte: `transkripte/<id>.js` ruft `LEX_T(id, [[sekunde, "text"], …])` auf. Fehlen die Rohdaten in `privat/`, nutzt `seite_bauen.py` die vorhandenen Dateien weiter.
 - Geplant: russische Ansicht für Alex’ Eltern (ganz am Ende).

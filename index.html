@@ -1,10 +1,14 @@
 <!doctype html>
 <html lang="de">
+<!-- Gesundheits-Lexikon · Version 5.0 · 26.12.2026 -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#CDEEBB">
 <meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Wissen aus unseren Gruppen – Soforthilfe, Videos, Artikel und Bücher">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Gesundheits-Lexikon</title>
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
@@ -302,7 +306,7 @@ details.acc .in{padding:0 16px 14px;display:flex;flex-direction:column;gap:8px;c
   .hhero{border-radius:0 0 28px 28px;padding:20px 32px 28px}
   .hhero h1{font-size:calc(34px*var(--fs))}
   .page{padding:20px 0 24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
-  .page > .sec, .page > .lvl, .page > details, .page > .note, .page > .gbtn, .page > .small, .page > .box, .page > .panel, .page > h3, .page > .seg{grid-column:1 / -1}
+  .page > .sec, .page > .sos, .page > .lvl, .page > details, .page > .note, .page > .gbtn, .page > .small, .page > .box, .page > .panel, .page > h3, .page > .seg{grid-column:1 / -1}
   .pagehead{padding:24px 0 0}
   .sheet{border-radius:24px;margin-bottom:5vh;max-width:560px}
   .sheetbg{justify-content:center}
@@ -361,20 +365,65 @@ html[data-theme] .viewer img,html[data-theme] .logo svg{filter:none}
 .setrow{display:flex;align-items:center;gap:12px;padding:12px 14px}
 .setrow b{flex:1;font-weight:800;color:var(--ink)}
 .setrow b small{display:block;font-weight:600;color:var(--muted);font-size:calc(12px*var(--fs));margin-top:2px}
+/* ---------- Bedienbarkeit: Schriftgrößen, Tippflächen, Fokus ---------- */
+#app:focus{outline:none}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.search input:focus-visible,.trbox input:focus-visible{outline:none}
+.search:focus-within,.trbox .tsearch:focus-within{outline:3px solid var(--pri);outline-offset:-1px}
+input,select.sel{font-size:max(16px,calc(15px*var(--fs)))}
+.chip,.morebtn{height:44px;border-radius:22px}.morebtn{border-radius:14px}
+.seg button{height:44px}.sortbtn{height:44px;flex:none;padding:0 4px}
+.sec h3 .lnk{min-height:44px;margin-top:-10px;margin-bottom:-10px}
+.tag{min-height:36px}
+.filters{flex-wrap:nowrap}.filters .seg{min-width:0}
+.dur,.chip small,.seg button small{font-size:calc(11.5px*var(--fs))}
+.meta,.fact small,.linkrow a small,.lcopy small,.lvl{font-size:calc(12px*var(--fs))}
+@media (max-width:999px){.nav button{font-size:clamp(10.5px,calc(11.5px*var(--fs)),13px)}}
+.tile small,.lrow small,.stat small,.rel span{font-size:calc(12.5px*var(--fs))}
+a.tel{color:inherit;font-weight:800;white-space:nowrap}
+.brand b{font-size:min(calc(19px*var(--fs)),5.4vw,25px)}
+.bar .big{padding:0 10px;line-height:1.15}
+.stat{min-width:0}.stat small{hyphens:auto;overflow-wrap:anywhere}
+/* Notfall-Kasten */
+.sos{background:#FDECEB;border:1px solid #F3B9B5;border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;gap:9px;color:#5F1512}
+.sos h2{margin:0;font-size:calc(17px*var(--fs));font-weight:800;color:#A31B16;display:flex;align-items:center;gap:8px}
+.sos .li{color:inherit}.sos .mk{background:#F9CFCC;color:#A31B16}
+.sos .call{display:flex;align-items:center;justify-content:center;height:50px;border-radius:16px;background:#C62828;color:#fff;font-weight:800;text-decoration:none}
+html[data-theme] .sos{background:#2E1211;border-color:#6A2623;color:#FFD9D6}html[data-theme] .sos h2{color:#FF9C97}html[data-theme] .sos .mk{background:#5A201D;color:#FFB4AF}
+/* Ohne Bilder (Online-Version): kompaktere Karten */
+.phi{display:flex;align-items:center;justify-content:center;height:72px;background:var(--soft);color:var(--pri)}
+.nomedia .thumb{width:52px;height:52px}
+.nomedia .hero .noimg{height:88px}
+.nomedia .rel button{width:190px;padding:10px 0 2px}.nomedia .rel span{padding-bottom:0;margin-bottom:10px}.nomedia .rel .meta{display:block;padding:0 10px}
+@media (max-width:999px){.nomedia .nav{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media print{.nav,.bar,.totop,.iconbtn,.sharebtn,.gbtn,.sos .call{display:none!important}body{padding:0;background:#fff}.hcard,.sos,details.acc{box-shadow:none;border:1px solid #ccc;break-inside:avoid}}
 </style>
 </head>
 <body>
-<div id="app" class="wrap"></div>
-<nav class="nav" id="nav"></nav>
+<noscript><p style="padding:24px">Das Lexikon braucht JavaScript. Bitte im Browser einschalten.</p></noscript>
+<main id="app" class="wrap" tabindex="-1"></main>
+<nav class="nav" id="nav" aria-label="Hauptmenü"></nav>
 <div id="overlay"></div>
 
-<script src="data.js?v=24"></script>
-<script src="hilfe.js?v=24"></script>
+<script src="data.js?v=202612261950"></script>
+<script src="hilfe.js?v=202612261950"></script>
 <script>
 "use strict";
+const CONFIG = {
+  version: "5.0", datum: "26.12.2026",
+  link: "https://strider5151.github.io/gesundheits-lexikon",
+  proSeite: 40,                      // Einträge je „Mehr anzeigen“
+  startHilfe: ["erkaeltung","kopfschmerzen","ruecken","schlaf","stress","sodbrennen","blutdruck","verstopfung"]
+};
+if (!window.LEX) {   // Daten nicht geladen (schlechtes Netz): Hinweis statt leerer Seite
+  document.getElementById("app").innerHTML = '<div class="page"><div class="empty"><b>Das Lexikon konnte nicht geladen werden.</b><br>Bitte Internetverbindung prüfen und nochmal versuchen.</div><button class="big" id="neu">Neu laden</button></div>';
+  document.getElementById("neu").onclick = () => location.reload();
+  throw new Error("data.js fehlt");
+}
 /* ================================================================ Grundlagen */
 const L = {
- app:"Gesundheits-Lexikon", search:"Suchen: Thema, Symptom, Video …",
+ app:"Gesundheits-Lexikon", search:"Thema, Symptom, Video …",
  areas:{health:"Gesundheit & Psyche",spirit:"Spiritualität",numer:"Numerologie & Astrologie"},
  areaNote:"Eigener Bereich: weltanschauliche Inhalte, getrennt von den Gesundheitsthemen gesammelt. Nicht wissenschaftlich belegt.",
  types:{all:"Alle",video:"Videos",article:"Artikel",book:"Bücher",image:"Bilder"},
@@ -419,12 +468,16 @@ if (!TEXT_OK) E.forEach(e => { e.tr = false; });
 if (OFFLINE_FULL && window.caches && SAMPLE_IMG)   // Offline-Speicher noch da? Sonst ohne Bilder neu starten
   Promise.all([caches.open("lex-media-v1").then(c => c.match(new URL(SAMPLE_IMG, location.href).href, {ignoreSearch:true})), caches.match("tsuche.js", {ignoreSearch:true})])
     .then(([a, b]) => { if (!a || !b) { localStorage.removeItem("lex_offline"); location.reload(); } }).catch(() => {});
+document.documentElement.classList.toggle("nomedia", !MEDIA_OK);
 const BY = new Map(E.map(e => [e.id, e])), HBY = new Map(H.map(h => [h.id, h]));
+E.forEach(e => (e.al||[]).forEach(id => BY.set(id, e)));   // zusammengefasste Doppel: alte Links und Favoriten gehen weiter
 const CAT = new Map(D.cats.map(c => [c.id, c]));
 const ls = {get(k,d){try{const v=localStorage.getItem("lex_"+k);return v===null?d:JSON.parse(v)}catch(_){return d}},
             set(k,v){try{localStorage.setItem("lex_"+k,JSON.stringify(v))}catch(_){}}};
-const S = {fcat:"all", ftyp:"all", area:ls.get("area","health"), cat:"all", typ:"all", q:"", sort:"new", limit:40, chan:"", fs:ls.get("fs",1),
-           lexUrl:ls.get("lexUrl","https://strider5151.github.io/gesundheits-lexikon"), fav:new Set(ls.get("saved",[])), hq:"", allAreas:false};
+const S = {fcat:"all", ftyp:"all", area:ls.get("area","health"), cat:"all", typ:"all", q:"", sort:"new", limit:CONFIG.proSeite, chan:"", fs:ls.get("fs",1),
+           lexUrl:CONFIG.link, fav:new Set(ls.get("saved",[])), hq:""};
+S.fav = new Set([...S.fav].map(id => (BY.get(id)||{id}).id));
+if (!L.areas[S.area]) S.area = "health";
 document.documentElement.style.setProperty("--fs", S.fs);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm = s => String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ß/g,"ss");
@@ -447,18 +500,16 @@ function setTheme(t){
 const OFF = {running:false, done:0, total:0, bytes:0, fail:0};
 function offlineInfo(){ try { return JSON.parse(localStorage.getItem("lex_offline") || "null"); } catch(_) { return null; } }
 function offlineFiles(){
-  const core = ["./", "data.js?v=24", "hilfe.js?v=24", "manifest.webmanifest", "tsuche.js", "icons/icon-192.png", "icons/icon-512.png", "icons/favicon-32.png", "icons/icon.svg", "icons/apple-touch-icon.png"];
   const sv = [...document.scripts].map(x=>x.getAttribute("src")||"").filter(x=>/^(data|hilfe)\.js/.test(x));
-  const media = new Set(), text = [];
-  return [...core.filter(x=>!/^(data|hilfe)\.js/.test(x) && x !== "tsuche.js"), ...sv].map(u=>[u, /^(\.\/|data|hilfe|manifest)/.test(u) ? "lex-core-v1" : u==="tsuche.js" ? "lex-text-v1" : "lex-media-v1"])
-    .concat([...media].map(u=>[u, "lex-media-v1"])).concat(text.map(u=>[u, "lex-text-v1"]));
+  return ["./", ...sv, "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/favicon-32.png", "icons/icon.svg", "icons/apple-touch-icon.png"]
+    .map(u=>[u, u.startsWith("icons/") ? "lex-media-v1" : "lex-core-v1"]);
 }
 function offlinePanel(){
   const inf = OFFLINE_FULL ? offlineInfo() : null, basis = (() => { try { return localStorage.getItem("lex_offline_basis"); } catch(_) { return null; } })();
   const pct = OFF.total ? Math.round(OFF.done / OFF.total * 100) : 0;
-  const sub = OFF.running ? `Wird gespeichert … ${OFF.done} von ${OFF.total} Dateien (${(OFF.bytes/1e6).toFixed(0)} MB)`
+  const sub = OFF.running ? `Wird gespeichert … ${OFF.done} von ${OFF.total} Dateien (${(OFF.bytes/1e6).toFixed(1).replace(".",",")} MB)`
     : inf ? `Vollständige Offline-Version mit allen Bildern und Transkripten auf diesem Gerät (gespeichert am ${inf.date}, ${inf.mb} MB). Bitte die Browserdaten nicht löschen – sie lässt sich nicht erneut herunterladen.`
-    : basis ? `Einträge, Links und Soforthilfe sind auf diesem Gerät gespeichert (${basis}) und funktionieren auch ohne Internet.`
+    : basis ? `Einträge, Links und Soforthilfe sind auf diesem Gerät gespeichert (Stand ${basis}) und funktionieren auch ohne Internet.`
     : `Speichert Einträge, Links und Soforthilfe auf diesem Gerät, damit alles auch ohne Internet funktioniert. Bilder und Transkripte sind nicht mehr online verfügbar.`;
   return `<div class="panel offbox" id="offbox"><div class="offhead"><span class="hic">${ico((inf || basis) && !OFF.running ? "check" : "download")}</span>
     <b>Webseite als Offline-Version herunterladen</b></div>
@@ -480,9 +531,9 @@ async function offlineDownload(){
     while (i < files.length) {
       const [u, n] = files[i++]; const c = await cache(n); const url = new URL(u, location.href).href;
       try {
-        const have = u === "./" ? null : await c.match(url, {ignoreSearch:true});
+        const have = n === "lex-core-v1" ? null : await c.match(url, {ignoreSearch:true});
         if (have) { OFF.bytes += Number(have.headers.get("content-length")) || (await have.blob()).size; }
-        else { const r = await fetch(url, {cache:"no-cache"}); if (!r.ok) throw new Error(r.status); const b = await r.clone().blob(); OFF.bytes += b.size; await c.put(u === "./" ? new URL("./", location.href).href : url, r); }
+        else { const r = await fetch(url, {cache:"no-cache"}); if (!r.ok) throw new Error(r.status); const b = await r.clone().blob(); OFF.bytes += b.size; await c.put(url, r); }
       } catch(_) { OFF.fail++; }
       OFF.done++;
       if (Date.now() - last > 250) { last = Date.now(); offlineRefresh(); }
@@ -494,12 +545,26 @@ async function offlineDownload(){
   OFF.running = false; offlineRefresh();
   toast(OFF.fail ? `${OFF.fail} Dateien fehlen – bitte nochmal versuchen` : "Für die Nutzung ohne Internet gespeichert");
 }
-function toast(t){ const d=document.createElement("div"); d.className="toast"; d.textContent=t; document.body.appendChild(d); setTimeout(()=>d.remove(),1800); }
-function hl(text, terms){ let h = esc(text); if(!terms.length) return h; const nt = norm(text); const marks=[];
-  for (const t of terms){ let i = nt.indexOf(t); if (i>=0) marks.push([i, i+t.length]); }
-  if(!marks.length) return h; marks.sort((a,b)=>a[0]-b[0]); let out="",p=0; for (const [a,b] of marks){ if(a<p) continue; out+=esc(text.slice(p,a))+"<mark>"+esc(text.slice(a,b))+"</mark>"; p=b; } return out+esc(text.slice(p)); }
-function snippet(text, terms, len=150){ if(!text) return ""; const nt=norm(text); let i=-1; for(const t of terms){ i=nt.indexOf(t); if(i>=0) break; }
-  if(i<0) return text.length>len? text.slice(0,len)+" …" : text; const s=Math.max(0,i-50); const piece=text.slice(s,s+len); return (s>0?"… ":"")+piece+(s+len<text.length?" …":""); }
+function toast(t){ const d=document.createElement("div"); d.className="toast"; d.setAttribute("role","status"); d.textContent=t; document.body.appendChild(d); setTimeout(()=>d.remove(),2600); }
+/* Telefonnummern antippbar machen (Text wird vorher maskiert) */
+const tel = s => esc(s).replace(/0800 111 0 (?:111|222)|116 117|\b112\b/g, m => `<a class="tel" href="tel:${m.replace(/ /g,"")}">${m}</a>`);
+/* wie norm(), merkt sich aber zu jedem Zeichen die Stelle im Original (ß→ss verschiebt sonst die Markierung) */
+function normPos(text){ let n = ""; const pos = []; let i = 0; for (const ch of text) { const x = norm(ch); for (let k = 0; k < x.length; k++) pos.push(i); n += x; i += ch.length; } pos.push(i); return {n, pos}; }
+function hl(text, terms){
+  text = String(text ?? ""); if (!terms.length) return esc(text);
+  const {n, pos} = normPos(text), marks = [];
+  for (const t of terms) for (let i = n.indexOf(t); i >= 0; i = n.indexOf(t, i + t.length)) { let e = i + t.length; while (e < n.length && pos[e] === pos[e-1]) e++; marks.push([pos[i], pos[e]]); }
+  if (!marks.length) return esc(text);
+  marks.sort((a,b) => a[0]-b[0] || b[1]-a[1]);
+  let out = "", p = 0; for (const [a,b] of marks) { if (a < p) continue; out += esc(text.slice(p,a)) + "<mark>" + esc(text.slice(a,b)) + "</mark>"; p = b; }
+  return out + esc(text.slice(p));
+}
+function snippet(text, terms, len=150){
+  if (!text) return ""; const {n, pos} = normPos(text); let i = -1; for (const t of terms) { i = n.indexOf(t); if (i >= 0) break; }
+  if (i < 0) return text.length > len ? text.slice(0,len) + " …" : text;
+  let s = Math.max(0, pos[i]-50); if (s) { const sp = text.indexOf(" ", s); if (sp > 0 && sp < pos[i]) s = sp + 1; }
+  return (s > 0 ? "… " : "") + text.slice(s, s+len) + (s+len < text.length ? " …" : "");
+}
 
 /* ================================================================ Filtern */
 const terms = q => norm(q).split(/\s+/).filter(t => t.length>1);
@@ -517,6 +582,13 @@ function hilfeMatch(q){
   return H.map(h => { let s=0; for (const y of h.sy.concat([h.ti])){ const ny=norm(y); if (ny===n) s=Math.max(s,10); else if (ny.startsWith(n)||n.startsWith(ny)) s=Math.max(s,6); else if (ny.includes(n)||n.includes(ny)) s=Math.max(s,3); } return [s,h]; })
           .filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).slice(0,2).map(x=>x[1]);
 }
+function hilfeListe(q){
+  const n = norm(q).trim(); if (!n) return H;
+  const hit = H.filter(h => h._s.includes(n) || norm(h.kurz).includes(n)); if (hit.length || n.length < 4) return hit;
+  const max = n.length <= 6 ? 1 : 2;   // nichts gefunden: Tippfehler erlauben
+  return H.filter(h => h._s.split(/[^a-z0-9]+/).some(w => w.length > 3 && (dist(n, w, max) <= max || (w.length > n.length && dist(n, w.slice(0, n.length), 1) <= 1))));
+}
+const istNotfall = x => /\bsofort\b|\b112\b/i.test(x);
 function sammlungFuer(h){
   const Q = h.q.map(norm);
   return E.filter(e => e.a==="health").map(e => { let s=0; for(const q of Q){ if(e._t.includes(q)) s+=3; else if(e._s.includes(q)) s+=1; } return [s,e]; })
@@ -526,7 +598,7 @@ function sammlungFuer(h){
 /* ================================================================ Bausteine */
 function thumbHtml(e){
   const icon = e.t==="video"?"video":e.t==="book"?"book":e.t==="image"?"image":"article";
-  return `<div class="thumb">${e.im?`<img loading="lazy" src="${esc(e.im)}" alt="">`:ico(icon)}${e.t==="video"&&e.im?`<span class="play">${ico("playf","")}</span>`:""}${e.du&&e.t==="video"?`<span class="dur">${esc(e.du)}</span>`:""}</div>`;
+  return `<div class="thumb">${e.im?`<img loading="lazy" src="${esc(e.im)}" alt="">`:ico(icon)}${e.t==="video"&&e.im?`<span class="play">${ico("playf","")}</span>`:""}${e.du&&e.t==="video"&&e.im?`<span class="dur">${esc(e.du)}</span>`:""}</div>`;
 }
 const metaLine = e => `${esc(L.typ1[e.t])} · ${esc(catName(e.c[0]))}`;
 const subLine = e => e.t==="video" ? esc([e.ch, e.l&&e.l!=="de"?(L.langs[e.l]||e.l):""].filter(Boolean).join(" · ")) : e.t==="image" ? esc(fmtDate(e.dt)) : esc(e.do||"");
@@ -534,9 +606,9 @@ function cardHtml(e, T){
   const sn = T && T.length && e.d ? `<span class="hit">${hl(snippet(e.d,T),T)}</span>` : "";
   const ttl = `<span class="ttl">${T&&T.length?hl(e.ti,T):esc(e.ti)}</span>`;
   const txt = e.t==="video"
-    ? `${ttl}${e.ch?`<span class="sub">${esc(e.ch)}</span>`:""}<span class="meta" style="font-weight:600">${esc(catName(e.c[0]))}</span>${sn}`
+    ? `${ttl}${e.ch||(e.du&&!e.im)?`<span class="sub">${esc([!e.im&&e.du, e.ch].filter(Boolean).join(" · "))}</span>`:""}<span class="meta" style="font-weight:600">${esc(catName(e.c[0]))}</span>${sn}`
     : `<span class="meta">${metaLine(e)}</span>${ttl}${sn||`<span class="sub">${subLine(e)}</span>`}`;
-  if (e.t==="video") return `<div class="card"><a class="thumblink" href="${esc(e.u)}" target="_blank" rel="noopener" aria-label="Video abspielen">${thumbHtml(e)}</a><button class="main" data-open="${e.id}"><div class="cardtxt">${txt}</div></button>
+  if (e.t==="video") return `<div class="card"><a class="thumblink" href="${esc(e.u)}" target="_blank" rel="noopener" aria-label="Video abspielen: ${esc(e.ti)}">${thumbHtml(e)}</a><button class="main" data-open="${e.id}"><div class="cardtxt">${txt}</div></button>
     <button class="sharebtn" data-share="${e.id}" aria-label="Teilen">${ico("share")}</button></div>`;
   return `<div class="card"><button class="main" data-open="${e.id}">${thumbHtml(e)}<div class="cardtxt">${txt}</div></button>
     <button class="sharebtn" data-share="${e.id}" aria-label="Teilen">${ico("share")}</button></div>`;
@@ -547,28 +619,30 @@ function headHtml(noAreas){
      <button class="iconbtn" data-go="#einstellungen" aria-label="Einstellungen">${ico("gear")}</button></div>
    <div class="sbox"><label class="search"><button class="qgo" id="qgo" aria-label="Suchen">${ico("search")}</button><span class="sr">Suchen</span><input id="q" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" value="${esc(S.q)}" placeholder="${esc(L.search)}">
      ${S.q?`<button class="clear" id="qclear" aria-label="Suche leeren">${ico("x")}</button>`:""}</label><div class="sug" id="sug" hidden></div></div>
-  </header>${noAreas?"":`<div class="areabar"><div class="areas">${["health","spirit","numer"].map(a=>`<button data-area="${a}" class="${a===S.area?"on":""}"><span class="sym">${SYM[a]}</span>${esc(L.areas[a])}</button>`).join("")}</div></div>`}${!noAreas&&S.area!=="health"?`<div class="note">${esc(L.areaNote)}</div>`:""}`;
+  </header>${noAreas?"":`<div class="areabar"><div class="areas">${["health","spirit","numer"].map(a=>`<button data-area="${a}" class="${a===S.area?"on":""}" aria-pressed="${a===S.area}"><span class="sym" aria-hidden="true">${SYM[a]}</span>${esc(L.areas[a])}</button>`).join("")}</div></div>`}${!noAreas&&S.area!=="health"?`<div class="note">${esc(L.areaNote)}</div>`:""}`;
 }
 function chipBar(cnt, areaCats){
   const cats = areaCats.filter(k => cnt[k.id]).sort((a,b)=>cnt[b.id]-cnt[a.id]);
   const order = [{id:"all"}].concat(S.cat!=="all" ? cats.filter(k=>k.id===S.cat) : []).concat(cats.filter(k=>k.id!==S.cat));
-  return `<div class="chipbar"><div class="chips" id="chips">${order.map(k=>`<button class="chip ${S.cat===k.id?"on":""}" data-cat="${k.id}">${esc(k.id==="all"?"Alle":catName(k.id))}<small>${cnt[k.id]||0}</small></button>`).join("")}</div>
+  return `<div class="chipbar"><div class="chips" id="chips">${order.map(k=>`<button class="chip ${S.cat===k.id?"on":""}" data-cat="${k.id}" aria-pressed="${S.cat===k.id}">${esc(k.id==="all"?"Alle":catName(k.id))}<small>${cnt[k.id]||0}</small></button>`).join("")}</div>
    <button class="morebtn" data-catmenu aria-label="Alle Themen anzeigen">${ico("list")}</button></div>`;
 }
 function typeSeg(cnt, attr="typ", cur=S.typ){
-  return `<div class="seg">${["all","video","image","article","book"].filter(t=>t==="all"||cnt[t]).map(t=>`<button data-${attr}="${t}" class="${t==="all"?"":"ti "}${cur===t?"on":""}" aria-label="${esc(L.types[t])}" title="${esc(L.types[t])}">${t==="all"?esc(L.types.all):ico(t)}${cnt?`<small>${cnt[t]||0}</small>`:""}</button>`).join("")}</div>`;
+  return `<div class="seg">${["all","video","image","article","book"].filter(t=>t==="all"||cnt[t]).map(t=>`<button data-${attr}="${t}" class="${t==="all"?"":"ti "}${cur===t?"on":""}" aria-pressed="${cur===t}" aria-label="${esc(L.types[t])}${cnt?`: ${cnt[t]||0}`:""}" title="${esc(L.types[t])}">${t==="all"?esc(L.types.all):ico(t)}${cnt?`<small>${cnt[t]||0}</small>`:""}</button>`).join("")}</div>`;
 }
 const areaCats = () => D.cats.filter(k => k.area===S.area);
 const VIEW = ls.get("views", {});
 const vmode = k => VIEW[k] || "list";
-const viewToggle = k => `<div class="seg vt">${[["gal","grid","Galerie"],["list","list","Liste"]].map(v=>`<button data-view="${k}:${v[0]}" class="${vmode(k)===v[0]?"on":""}">${ico(v[1])}${v[2]}</button>`).join("")}</div>`;
+const viewToggle = k => `<div class="seg vt">${[["gal","grid","Galerie"],["list","list","Liste"]].map(v=>`<button data-view="${k}:${v[0]}" class="${vmode(k)===v[0]?"on":""}" aria-pressed="${vmode(k)===v[0]}">${ico(v[1])}${v[2]}</button>`).join("")}</div>`;
 const isFav = id => S.fav.has(id);
-const heartBtn = (id, cls) => `<button class="${cls} ${isFav(id)?"on":""}" data-fav="${id}" aria-label="${isFav(id)?"Aus Favoriten entfernen":"Zu Favoriten"}">${ico(isFav(id)?"heartf":"heart")}</button>`;
+const phi = (im, icon, style="") => im ? `<img loading="lazy" src="${esc(im)}" alt=""${style}>` : `<div class="phi">${ico(icon)}</div>`;
+const TICON = {video:"video", book:"book", image:"image", article:"article"};
+const heartBtn = (id, cls) => `<button class="${cls} ${isFav(id)?"on":""}" data-fav="${id}" aria-pressed="${isFav(id)}" aria-label="${isFav(id)?"Aus Favoriten entfernen":"Zu Favoriten"}">${ico(isFav(id)?"heartf":"heart")}</button>`;
 function hilfeSummary(h){
   return `<div class="hsum"><div class="top">${ico("aid")}Soforthilfe: ${esc(h.ti)}</div><div class="in">
     <span class="small" style="font-size:13px">${esc(h.kurz)}</span>
     ${h.hilft.slice(0,4).map(x=>`<div class="li"><span class="mk ok">${ico("check")}</span><span>${esc(x)}</span></div>`).join("")}
-    <div class="li"><span class="mk warn">${ico("warn")}</span><span><b>Zum Arzt:</b> ${esc(h.arzt[0])}</span></div>
+    <div class="li"><span class="mk warn">${ico("warn")}</span><span><b>Zum Arzt:</b> ${tel(h.arzt.find(istNotfall) || h.arzt[0])}</span></div>
     <button class="big" data-go="#h/${h.id}" style="height:46px;margin-top:4px">Ganzen Artikel öffnen</button></div></div>`;
 }
 
@@ -580,14 +654,12 @@ function pageHome(){
   const list = filtered(); PAGELIST = list;
   const tcnt = {all:0}; for(const e of filtered({typ:"all"})){ tcnt.all++; tcnt[e.t]=(tcnt[e.t]||0)+1; }
   const plain = S.cat==="all" && S.typ==="all" && S.sort==="new";
-  const feat = null;
-  const rest = feat ? list.filter(e=>e!==feat) : list;
   return headHtml() + chipBar(cnt, areaCats()) + `
   <div class="filters">${typeSeg(tcnt)}<button class="sortbtn" data-sort>${ico("sort")}${S.sort==="new"?"Neueste":"Älteste"}</button></div>
-  ${S.area==="health"&&plain?`<section class="sec"><h3>Soforthilfe<button class="lnk" data-go="#hilfe">Alle ${H.length} →</button></h3><div class="strip" style="gap:8px">${["erkaeltung","kopfschmerzen","ruecken","schlaf","stress","sodbrennen","blutdruck","verstopfung"].filter(id=>HBY.get(id)).map(id=>`<button class="chip" data-go="#h/${id}" style="width:auto;height:40px">${esc(HBY.get(id).ti)}</button>`).join("")}</div></section>`:""}
+  ${S.area==="health"&&plain?`<section class="sec"><h3>Soforthilfe<button class="lnk" data-go="#hilfe">Alle ${H.length} →</button></h3><div class="chips">${CONFIG.startHilfe.filter(id=>HBY.get(id)).map(id=>`<button class="chip" data-go="#h/${id}">${esc(HBY.get(id).ti)}</button>`).join("")}</div></section>`:""}
   <section class="sec"><h3>${S.cat!=="all"||S.typ!=="all"?`Treffer: ${list.length}`:"Einträge"}</h3>
-   ${list.length?`<div class="cards">${rest.slice(0,S.limit).map(e=>cardHtml(e)).join("")}</div>`:`<div class="empty">Nichts gefunden.</div>`}</section>
-   ${rest.length>S.limit?`<button class="more" data-more>Mehr anzeigen (${rest.length-S.limit})</button>`:""}`;
+   ${list.length?`<div class="cards">${list.slice(0,S.limit).map(e=>cardHtml(e)).join("")}</div>`:`<div class="empty">Nichts gefunden.</div>`}</section>
+   ${list.length>S.limit?`<button class="more" data-more>Mehr anzeigen (${list.length-S.limit})</button>`:""}`;
 }
 function pageSearch(){
   const T = terms(S.q);
@@ -597,7 +669,8 @@ function pageSearch(){
   const cnt = counts(areaHits.filter(e=>S.typ==="all"||e.t===S.typ));
   const tcnt={all:0}; areaHits.filter(e=>S.cat==="all"||e.c.includes(S.cat)).forEach(e=>{tcnt.all++;tcnt[e.t]=(tcnt[e.t]||0)+1;});
   const list = areaHits.filter(e=>(S.cat==="all"||e.c.includes(S.cat))&&(S.typ==="all"||e.t===S.typ)); PAGELIST = list;
-  const imgs = areaHits.filter(e=>e.t==="image").slice(0,20);
+  const allImgs = areaHits.filter(e=>e.t==="image"), imgs = allImgs.slice(0,20);
+  const meint = allHits.length ? [] : suggest(S.q.trim().split(/\s+/).pop()).filter(w=>norm(w)!==norm(S.q.trim()) && E.some(e=>e._s.includes(norm(w))));
   const hm = S.area==="health" ? hilfeMatch(S.q) : [];
   const vids = areaHits.filter(e=>e.t==="video").length, arts = areaHits.filter(e=>e.t==="article"||e.t==="book").length;
   const others = ["health","spirit","numer"].filter(a=>a!==S.area&&byArea[a]);
@@ -605,7 +678,8 @@ function pageSearch(){
   return headHtml() + `
   <section class="sec">
     <div class="box" style="background:var(--card);box-shadow:0 3px 12px rgba(30,80,40,.07)"><b style="font-size:15px;color:var(--ink)">Überblick zu „${esc(S.q)}“</b>
-      <p class="txt">${areaHits.length?`${areaHits.length} Einträge in „${esc(L.areas[S.area])}“: ${vids} Videos, ${arts} Artikel & Bücher, ${imgs.length} Bilder.`:"In diesem Bereich nichts gefunden."}
+      <p class="txt">${areaHits.length?`${areaHits.length} Einträge in „${esc(L.areas[S.area])}“: ${vids} Videos, ${arts} Artikel & Bücher${allImgs.length?`, ${allImgs.length} Bilder`:""}.`:hm.length?"Dazu gibt es eine Soforthilfe-Seite (unten), aber keine Einträge in diesem Bereich.":"In diesem Bereich nichts gefunden."}
+      ${meint.length?` Meintest du: ${meint.map(w=>`<button class="tag" data-q="${esc(w)}" style="margin:2px 0">${esc(w)}</button>`).join(" ")}`:""}
       ${others.length?` Weitere Treffer: ${others.map(a=>`<button class="tag" data-area="${a}" style="margin:2px 0">${esc(L.areas[a])} (${byArea[a]})</button>`).join(" ")}`:""}</p>
       ${areaHits.length<5?`<a class="gbtn" href="${g}" target="_blank" rel="noopener" style="margin-top:6px">${ico("google")}Bei Google suchen</a>`:""}</div>
   </section>
@@ -629,38 +703,41 @@ function trHitsHtml(T){
     ${hits.slice(0,2).map(h=>`<a class="trrow" href="${esc(ytAt(e,h[0]))}" target="_blank" rel="noopener"><span class="tm">${fmtT(h[0])}</span><span>${hl(snippet(h[1],T,160),T)}</span></a>`).join("")}</div>`).join("") + `</div>`;
 }
 function pageHilfe(){
-  const n = norm(S.hq);
-  const list = H.filter(h => !n || h._s.includes(n) || norm(h.kurz).includes(n));
   return headHtml(true) + `
   <section class="sec"><h3>Soforthilfe · ${H.length} Beschwerden</h3>
    <span class="small">Was hilft jetzt? Hausmittel, Nahrungsergänzung, Medikamente, wann zum Arzt – und alles aus unserer Sammlung zum Thema.</span>
    <label class="search" style="background:var(--card);box-shadow:0 2px 8px rgba(30,80,40,.08)">${ico("search")}<span class="sr">Beschwerde suchen</span><input id="hq" type="search" value="${esc(S.hq)}" placeholder="Beschwerde suchen, z. B. Schnupfen"></label>
-   <div class="vtrow"><span class="small">${list.length} Themen</span>${viewToggle("hilfe")}</div>
-   ${!list.length?`<div class="empty">Keine passende Beschwerde. Versuch die Suche oben auf der Startseite.</div>`:vmode("hilfe")==="gal"
-     ?`<div class="grid hgrid">${list.map(h=>`<button class="htile" data-go="#h/${h.id}"><span class="hic">${ico("aid")}</span><b>${esc(h.ti)}</b></button>`).join("")}</div>`
-     :`<div class="rows">${list.map(h=>`<button class="lrow" data-go="#h/${h.id}"><span class="hic">${ico("aid")}</span><b>${esc(h.ti)}</b>${ico("back","i chev2")}</button>`).join("")}</div>`}
-   <div class="note" style="margin:6px 0 0">${esc(L.med)}</div></section>`;
+   <div id="hlist" class="sec" style="padding:0">${hilfeListeHtml()}</div>
+   <div class="note" style="margin:6px 0 0">${tel(L.med)}</div></section>`;
 }
-function liList(arr, kind){ const ic={ok:"check",no:"x",warn:"warn",dot:"leaf2"}[kind]; return arr.map(x=>`<div class="li"><span class="mk ${kind}">${ico(ic)}</span><span>${esc(x)}</span></div>`).join(""); }
+function hilfeListeHtml(){
+  const list = hilfeListe(S.hq);
+  return `<div class="vtrow"><span class="small" role="status">${list.length} Themen</span>${viewToggle("hilfe")}</div>
+   ${!list.length?`<div class="empty">Keine passende Beschwerde. Versuch die Suche ganz oben – sie durchsucht auch alle Videos und Artikel.</div>`:vmode("hilfe")==="gal"
+     ?`<div class="grid hgrid">${list.map(h=>`<button class="htile" data-go="#h/${h.id}"><span class="hic">${ico("aid")}</span><b>${esc(h.ti)}</b></button>`).join("")}</div>`
+     :`<div class="rows">${list.map(h=>`<button class="lrow" data-go="#h/${h.id}"><span class="hic">${ico("aid")}</span><b>${esc(h.ti)}</b>${ico("back","i chev2")}</button>`).join("")}</div>`}`;
+}
+function liList(arr, kind){ const ic={ok:"check",no:"x",warn:"warn",dot:"leaf2"}[kind]; return arr.map(x=>`<div class="li"><span class="mk ${kind}">${ico(ic)}</span><span>${tel(x)}</span></div>`).join(""); }
 function pageHilfeTopic(id){
   const h = HBY.get(id); if (!h) return pageHilfe();
   const sm = sammlungFuer(h);
   const vids = sm.filter(e=>e.t==="video"), arts = sm.filter(e=>e.t==="article"||e.t==="book"), imgs = sm.filter(e=>e.t==="image");
   const g = "https://www.google.com/search?q="+encodeURIComponent(h.google);
-  const favId = "h:"+h.id;
+  const favId = "h:"+h.id, sos = h.arzt.filter(istNotfall), arzt = h.arzt.filter(x=>!istNotfall(x));
   const acc = (title, inner, icon, open) => `<details class="acc"${open?" open":""}><summary>${ico(icon||"list")}${esc(title)}<span class="chev">${ico("down")}</span></summary><div class="in">${inner}</div></details>`;
   return `<div class="hhero"><div class="row"><button class="iconbtn round" data-back aria-label="Zurück">${ico("back")}</button><span style="flex:1"></span>
      ${heartBtn(favId,"iconbtn round fav")}<button class="iconbtn round" data-sharehilfe="${h.id}" aria-label="Teilen">${ico("share")}</button></div>
      <span class="meta" style="color:var(--ink3)">SOFORTHILFE</span><h1>${esc(h.ti)}</h1><p>${esc(h.kurz)}</p></div>
   <div class="page" style="padding-top:16px">
+    ${sos.length?`<div class="sos"><h2>${ico("warn")}Sofort handeln bei</h2>${liList(sos,"warn")}${sos.some(x=>x.includes("112"))?`<a class="call" href="tel:112">Notruf 112 anrufen</a>`:""}</div>`:""}
     <div class="hcard"><h2>${ico("check")}Das hilft jetzt am meisten</h2>${liList(h.hilft,"ok")}</div>
     <div class="hcard"><h2>${ico("x")}Das vermeiden</h2>${liList(h.meiden,"no")}</div>
     <div class="hcard"><h2>${ico("leaf2")}Nahrungsergänzung (allgemein)</h2>${liList(h.nem,"dot")}</div>
     <div class="hcard"><h2>${ico("pill")}Medikamente</h2>${liList(h.med,"dot")}${h.mednote?`<span class="small">${esc(h.mednote)}</span>`:""}</div>
     ${acc("Weitere Hausmittel", liList(h.mehr,"dot"), "leaf2", true)}
     <div class="hcard"><h2>${ico("clock")}Dauer</h2><div class="li"><span class="mk dot">${ico("clock")}</span><span>${esc(h.dauer)}</span></div></div>
-    <div class="hcard arzt"><h2>${ico("warn")}Wann zum Arzt?</h2>${liList(h.arzt,"warn")}</div>
-    ${vids.length?`<div class="sec" style="padding:0"><h3>Videos aus unserer Sammlung · ${vids.length}<button class="lnk" data-q="${esc(h.q[0])}">Alle →</button></h3><div class="cards">${vids.slice(0,6).map(e=>cardHtml(e)).join("")}</div></div>`:""}
+    ${arzt.length?`<div class="hcard arzt"><h2>${ico("warn")}Wann zum Arzt?</h2>${liList(arzt,"warn")}</div>`:""}
+    ${vids.length?`<div class="sec" style="padding:0"><h3>Videos · ${vids.length}<button class="lnk" data-q="${esc(h.q[0])}">Alle →</button></h3><div class="cards">${vids.slice(0,6).map(e=>cardHtml(e)).join("")}</div></div>`:""}
     ${arts.length?`<div class="sec" style="padding:0"><h3>Artikel & Bücher · ${arts.length}</h3><div class="cards">${arts.slice(0,6).map(e=>cardHtml(e)).join("")}</div></div>`:""}
     ${imgs.length?`<div class="sec" style="padding:0"><h3>Bilder</h3><div class="strip">${imgs.slice(0,15).map(e=>`<button data-viewer="${e.id}" data-ctx="h:${h.id}"><img loading="lazy" src="${esc(e.im)}" alt=""></button>`).join("")}</div></div>`:""}
     ${sm.length<4?`<span class="small">In unserer Sammlung gibt es dazu noch wenig.</span>`:""}
@@ -671,7 +748,7 @@ function pageHilfeTopic(id){
     <div class="lvl">Nachschlagewerk</div>
     ${acc("Was passiert im Körper?", `<p style="margin:0">${esc(h.hg)}</p>`, "book")}
     ${acc("Abgrenzung: Was könnte es sonst sein?", liList(h.abg,"dot"), "info")}
-    <div class="note" style="margin:4px 0 0">${esc(L.med)}</div>
+    <div class="note" style="margin:4px 0 0">${tel(L.med)}</div>
   </div>`;
 }
 function pageTopics(){
@@ -679,7 +756,7 @@ function pageTopics(){
   const cats = areaCats().filter(k=>c[k.id]).sort((a,b)=>c[b.id]-c[a.id]);
   const pic = id => { const e = base.find(x=>x.c[0]===id && x.im && x.t!=="image") || base.find(x=>x.c.includes(id)&&x.im); return e?e.im:""; };
   return headHtml() + `<section class="sec"><div class="vtrow"><h3>Themen</h3>${viewToggle("themen")}</div>
-   ${vmode("themen")==="gal"?`<div class="grid">${cats.map(k=>`<button class="tile" data-topic="${k.id}">${pic(k.id)?`<img loading="lazy" src="${esc(pic(k.id))}" alt="">`:`<div style="aspect-ratio:16/10;background:var(--soft)"></div>`}<span>${esc(catName(k.id))}</span><small>${c[k.id]} Einträge</small></button>`).join("")}</div>`
+   ${vmode("themen")==="gal"?`<div class="grid">${cats.map(k=>`<button class="tile" data-topic="${k.id}">${phi(pic(k.id),"grid")}<span>${esc(catName(k.id))}</span><small>${c[k.id]} Einträge</small></button>`).join("")}</div>`
    :`<div class="rows">${cats.map(k=>`<button class="lrow" data-topic="${k.id}">${pic(k.id)?`<img loading="lazy" src="${esc(pic(k.id))}" alt="">`:`<span class="hic">${ico("grid")}</span>`}<b>${esc(catName(k.id))}</b><small>${c[k.id]}</small>${ico("back","i chev2")}</button>`).join("")}</div>`}</section>`;
 }
 function pageVideos(){
@@ -720,25 +797,25 @@ function pageFav(){
   const chips = [{id:"all",n:"Alle"}].concat(c.hilfe?[{id:"hilfe",n:"Soforthilfe"}]:[]).concat(cats.map(k=>({id:k.id,n:catName(k.id)})));
   const ord = chips.filter(k=>k.id==="all").concat(chips.filter(k=>k.id===S.fcat&&k.id!=="all")).concat(chips.filter(k=>k.id!=="all"&&k.id!==S.fcat));
   const gal = vmode("fav")==="gal";
-  return headHtml(true) + `<div class="chipbar"><div class="chips" id="chips">${ord.map(k=>`<button class="chip ${S.fcat===k.id?"on":""}" data-fcat="${k.id}">${esc(k.n)}<small>${c[k.id]||0}</small></button>`).join("")}</div></div>
+  return headHtml(true) + `<div class="chipbar"><div class="chips" id="chips">${ord.map(k=>`<button class="chip ${S.fcat===k.id?"on":""}" data-fcat="${k.id}" aria-pressed="${S.fcat===k.id}">${esc(k.n)}<small>${c[k.id]||0}</small></button>`).join("")}</div></div>
    ${esAll.length?`<div class="filters">${typeSeg(tc, "ftyp", S.ftyp)}</div>`:""}
    <section class="sec"><div class="vtrow"><h3>Favoriten · ${hs.length+es.length}</h3>${viewToggle("fav")}</div>
    ${hs.length+es.length===0?`<div class="empty">Noch keine Favoriten. Tippe bei einem Eintrag oder Bild auf das Herz.</div>`:gal
-     ?`<div class="grid">${hs.map(h=>`<button class="htile" data-go="#h/${h.id}"><span class="hic">${ico("aid")}</span><b>${esc(h.ti)}</b><span class="meta">Soforthilfe</span></button>`).join("")}${es.map(e=>`<button class="tile" data-open="${e.id}">${e.im?`<img loading="lazy" src="${esc(e.im)}" alt="" ${e.t==="image"?'style="aspect-ratio:3/4"':""}>`:`<div style="aspect-ratio:16/10;background:var(--soft)"></div>`}<span>${esc(e.ti)}</span><small>${esc(e.t==="video"?(e.ch||"Video"):L.typ1[e.t])}</small></button>`).join("")}</div>`
+     ?`<div class="grid">${hs.map(h=>`<button class="htile" data-go="#h/${h.id}"><span class="hic">${ico("aid")}</span><b>${esc(h.ti)}</b><span class="meta">Soforthilfe</span></button>`).join("")}${es.map(e=>`<button class="tile" data-open="${e.id}">${phi(e.im, TICON[e.t], e.t==="image"?' style="aspect-ratio:3/4"':"")}<span>${esc(e.ti)}</span><small>${esc(e.t==="video"?(e.ch||"Video"):L.typ1[e.t])}</small></button>`).join("")}</div>`
      :`<div class="rows">${hs.map(h=>`<button class="lrow" data-go="#h/${h.id}"><span class="hic">${ico("aid")}</span><b>${esc(h.ti)}</b><small>Soforthilfe</small>${ico("back","i chev2")}</button>`).join("")}</div><div class="cards">${es.map(e=>cardHtml(e)).join("")}</div>`}</section>`;
 }
 function pageInfo(){
   const n = t => E.filter(e=>e.t===t).length;
   return `<div class="pagehead"><button class="iconbtn round" data-back aria-label="Zurück" style="background:var(--card)">${ico("back")}</button><h1>Über das Lexikon</h1></div>
   <div class="page">
-   <div class="box"><b style="font-size:15px;color:var(--ink)">Wissen aus unseren Gruppen</b><p class="txt">Alles, was in den WhatsApp-Gruppen „Gesundheit“ und „Psychologie“ seit 2021 geteilt wurde – Videos, Artikel, Buchtipps und Infografiken – sortiert, durchsuchbar und mit einem Tipp teilbar. Dazu Soforthilfe-Seiten für häufige Beschwerden.</p></div>
+   <div class="box"><b style="font-size:15px;color:var(--ink)">Wissen aus unseren Gruppen</b><p class="txt">Alles, was in den WhatsApp-Gruppen „Gesundheit“ und „Psychologie“ seit 2021 geteilt wurde – Videos, Artikel${MEDIA_OK?", Buchtipps und Infografiken":" und Buchtipps"} – sortiert, durchsuchbar und mit einem Tipp teilbar. Dazu Soforthilfe-Seiten für häufige Beschwerden.</p></div>
    <div class="panel" style="padding:14px"><div class="statgrid">
-    ${[[E.length,"Einträge"],[n("video"),"Videos"],[E.filter(e=>e.tr).length,"mit Transkript"],[n("article"),"Artikel"],[n("book"),"Buch-Zusammenfassungen"],[n("image"),"Bilder & Infografiken"],[H.length,"Soforthilfe-Themen"],["2021–26","Zeitraum"]].map(x=>`<div class="stat"><b>${x[0]}</b><small>${esc(x[1])}</small></div>`).join("")}
+    ${[[E.length,"Einträge"],[n("video"),"Videos"],[E.filter(e=>e.tr).length,"mit Transkript"],[n("article"),"Artikel"],[n("book"),"Buch-Zusammenfassungen"],[n("image"),"Bilder & Infografiken"],[H.length,"Soforthilfe-Themen"],[E.reduce((a,e)=>e.dt&&e.dt<a?e.dt:a,"9999").slice(0,4)+"–"+E.reduce((a,e)=>e.dt&&e.dt>a?e.dt:a,"").slice(2,4),"Zeitraum"]].filter(x=>x[0]!==0).map(x=>`<div class="stat"><b>${x[0]}</b><small>${esc(x[1])}</small></div>`).join("")}
    </div></div>
    <div class="panel" style="padding:14px"><div class="statgrid">${["health","spirit","numer"].map(a=>`<div class="stat"><b>${E.filter(e=>e.a===a).length}</b><small>${esc(L.areas[a])}</small></div>`).join("")}</div></div>
    <div class="box"><b>Datenschutz</b><p class="txt">Namen der Gruppenmitglieder und persönliche Details aus den Chats sind nicht enthalten – nur das Wissen. Private KI-Unterhaltungen und private Fotos wurden nicht übernommen.</p></div>
-   <div class="note" style="margin:0">${esc(L.med)}</div>
-   <span class="small">Stand: ${esc(D.stand)}</span>
+   <div class="note" style="margin:0">${tel(L.med)}</div>
+   <span class="small">Stand der Einträge: ${esc(D.stand)} · App-Version ${CONFIG.version} vom ${CONFIG.datum}</span>
   </div>`;
 }
 function pageSettings(){
@@ -756,14 +833,17 @@ function pageSettings(){
        <span class="tprev" style="background:${bg}"><i style="background:${hd}"></i><i style="background:${ac};width:40%"></i><i style="background:${hd};width:70%"></i></span>
        <b>${n}</b>${theme()===k?ico("check","i tchk"):""}</button>`).join("")}</div>
    <h3 style="margin:4px 0 0;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)">Schriftgröße</h3>
-   <div class="seg" style="width:100%">${[[0.9,"A",14],[1,"A",17],[1.15,"A",21],[1.3,"A",24]].map(o=>`<button data-fs="${o[0]}" class="${S.fs==o[0]?"on":""}" style="flex:1;height:48px;font-size:${o[2]}px">${o[1]}</button>`).join("")}</div>
+   <div class="seg" style="width:100%">${[[0.9,"A",14],[1,"A",17],[1.15,"A",21],[1.3,"A",24]].map(o=>`<button data-fs="${o[0]}" class="${S.fs==o[0]?"on":""}" aria-pressed="${S.fs==o[0]}" aria-label="Schriftgröße ${Math.round(o[0]*100)} %" style="flex:1;height:48px;font-size:${o[2]}px">${o[1]}</button>`).join("")}</div>
    <div class="panel"><div class="field"><b class="txt" style="font-weight:800">Link zum Lexikon</b>
      <div class="linkrow"><button class="lcopy" data-copylex><small id="copyhint">${ico("copy")}Antippen zum Kopieren</small><span>${esc(lexLink().replace(/^https?:\/\//,""))}</span></button>
        <button class="sharebtn" data-sharelex aria-label="Lexikon teilen">${ico("share")}</button></div>
-     <span class="small">Zum Weitergeben an Familie und Freunde – kopieren oder direkt über WhatsApp &amp; Co. teilen.</span></div></div></div>`;
+     <span class="small">Zum Weitergeben an Familie und Freunde – kopieren oder direkt über WhatsApp &amp; Co. teilen.</span></div></div>
+   <span class="small">Version ${CONFIG.version} · ${CONFIG.datum}</span></div>`;
 }
 function pageDetail(id){
-  const e = BY.get(id); if (!e) return pageHome();
+  const e = BY.get(id);
+  if (!e) return `<div class="pagehead"><button class="iconbtn round" data-back aria-label="Zurück" style="background:var(--card)">${ico("back")}</button><h1>Nicht verfügbar</h1></div>
+    <div class="page"><div class="empty">${id.startsWith("b")&&!MEDIA_OK?"Dieses Bild ist aus rechtlichen Gründen nicht mehr online. Es ist nur in bereits gespeicherten Offline-Versionen enthalten.":"Diesen Eintrag gibt es nicht mehr – vielleicht wurde das Video oder die Seite gelöscht."}</div><button class="big" data-go="#">Zur Startseite</button></div>`;
   const isV = e.t==="video";
   const facts = [];
   if (e.ch) facts.push(["Kanal", e.ch]); if (e.du) facts.push(["Dauer", e.du]);
@@ -779,10 +859,8 @@ function pageDetail(id){
      <button class="shr" data-share="${e.id}" aria-label="Teilen">${ico("share")}</button></div>
    <div class="body">${isV?videoBody(e, facts, rel):`<div style="display:flex;flex-direction:column;gap:8px"><span class="meta" style="white-space:normal">${metaLine(e)}</span><h1>${esc(e.ti)}</h1>
      <div class="tags">${tagsHtml(e)}</div></div>
-     ${e.d?`<div class="box"><b>${isV?"Aus der Videobeschreibung":"Kurz erklärt"}</b><p>${esc(e.d)}</p></div>`:""}
+     ${e.d?`<div class="box"><b>Kurz erklärt</b><p>${esc(e.d)}</p></div>`:""}
      ${facts.length?`<div class="facts">${facts.map(f=>`<div class="fact"><small>${esc(f[0])}</small><span>${esc(f[1])}</span></div>`).join("")}</div>`:""}
-     ${e.kp?`<div style="display:flex;flex-direction:column;gap:8px"><h2 class="h2">Kapitel</h2>${e.kp.map(k=>`<a class="chap" href="${esc(ytAt(e,k[0]))}" target="_blank" rel="noopener"><span class="tm">${fmtT(k[0])}</span><span>${esc(k[1])}</span></a>`).join("")}</div>`:""}
-     ${isV?`<div style="display:flex;flex-direction:column;gap:8px"><h2 class="h2">Transkript</h2>${e.tr?`<div class="trbox"><div class="tsearch">${ico("search")}<input id="trq" type="search" placeholder="Im Transkript suchen …" aria-label="Im Transkript suchen"></div><div class="trlist" id="trlist"><button class="tag" id="trload" style="align-self:flex-start">Transkript anzeigen</button></div></div>`:`<div class="empty" style="padding:14px">Für dieses Video gibt es kein Transkript.</div>`}</div>`:""}
      ${e.t!=="image"?`<div style="display:flex;flex-direction:column;gap:8px"><h2 class="h2">Link</h2><div class="linkrow"><a href="${esc(e.u)}" target="_blank" rel="noopener"><small>${esc(e.do||"")}</small><span>${esc(e.u)}</span></a><button class="sharebtn" data-share="${e.id}" aria-label="Teilen">${ico("share")}</button></div></div>`:""}
      ${relHtml(rel, "Verwandte Einträge")}`}
    </div></div>
@@ -791,10 +869,10 @@ function pageDetail(id){
 }
 
 function tagsHtml(e){ return e.c.map(c=>`<button class="tag" data-topic="${c}">#${esc(catName(c))}</button>`).join("") + (e.tg||[]).slice(0,8).map(t=>`<button class="tag" data-q="${esc(t)}">#${esc(t)}</button>`).join(""); }
-function relHtml(rel, title){ return rel.length?`<div style="display:flex;flex-direction:column;gap:8px"><h2 class="h2">${esc(title)}</h2><div class="rel">${rel.map(r=>`<button data-open="${r.id}">${r.im?`<img loading="lazy" src="${esc(r.im)}" alt="">`:`<div class="ph"></div>`}<span>${esc(r.ti)}</span></button>`).join("")}</div></div>`:""; }
+function relHtml(rel, title){ return rel.length?`<div style="display:flex;flex-direction:column;gap:8px"><h2 class="h2">${esc(title)}</h2><div class="rel">${rel.map(r=>`<button data-open="${r.id}">${r.im?`<img loading="lazy" src="${esc(r.im)}" alt="">`:`<small class="meta">${esc(L.typ1[r.t])}${r.du?" · "+esc(r.du):""}</small>`}<span>${esc(r.ti)}</span></button>`).join("")}</div></div>`:""; }
 function videoBody(e, facts, rel){
-  return `<h1>${esc(e.ti)}</h1>
-   <div style="display:flex;flex-direction:column;gap:8px"><h2 class="h2">Transkript</h2>${e.tr?`<div class="trbox"><div class="tsearch">${ico("search")}<input id="trq" type="search" placeholder="Im Transkript suchen …" aria-label="Im Transkript suchen"></div><div class="trlist" id="trlist"><span class="small">Transkript wird geladen …</span></div></div>`:`<div class="empty" style="padding:14px">Für dieses Video gibt es kein Transkript.</div>`}</div>
+  return `<div style="display:flex;flex-direction:column;gap:8px"><span class="meta" style="white-space:normal">${metaLine(e)}</span><h1>${esc(e.ti)}</h1></div>
+   ${TEXT_OK?`<div style="display:flex;flex-direction:column;gap:8px"><h2 class="h2">Transkript</h2>${e.tr?`<div class="trbox"><div class="tsearch">${ico("search")}<input id="trq" type="search" placeholder="Im Transkript suchen …" aria-label="Im Transkript suchen"></div><div class="trlist" id="trlist"><span class="small">Transkript wird geladen …</span></div></div>`:`<div class="empty" style="padding:14px">Für dieses Video gibt es kein Transkript.</div>`}</div>`:""}
    <div class="vinfo"><h2 class="h2">Video-Infos</h2>
      ${e.d?`<div class="box"><b>Aus der Videobeschreibung</b><p>${esc(e.d)}</p></div>`:""}
      ${facts.length?`<div class="facts">${facts.map(f=>`<div class="fact"><small>${esc(f[0])}</small><span>${esc(f[1])}</span></div>`).join("")}</div>`:""}
@@ -825,7 +903,7 @@ async function shareEntry(id){
 }
 function fallbackSheet(title, url, text){
   const msg = text || url;
-  document.getElementById("overlay").innerHTML = `<div class="sheetbg" id="sbg"><div class="sheet" role="dialog" aria-label="Teilen"><span class="grab"></span>
+  document.getElementById("overlay").innerHTML = `<div class="sheetbg" id="sbg"><div class="sheet" role="dialog" aria-modal="true" aria-label="Teilen"><span class="grab"></span>
    <div class="shead"><div style="min-width:0"><b>Teilen</b><small>${esc(title)}</small></div><button class="iconbtn round" data-close style="background:var(--soft)" aria-label="Schließen">${ico("x")}</button></div>
    <div class="urlbox">${esc(url)}</div>
    <a class="big" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${ico("share")}WhatsApp</a>
@@ -851,7 +929,7 @@ function hilfeText(h){
 async function shareHilfe(id){
   const h = HBY.get(id); if (!h) return;
   const url = S.lexUrl.replace(/\/+$/,"") + "/#h/" + h.id;
-  document.getElementById("overlay").innerHTML = `<div class="sheetbg" id="sbg"><div class="sheet" role="dialog" aria-label="Teilen"><span class="grab"></span>
+  document.getElementById("overlay").innerHTML = `<div class="sheetbg" id="sbg"><div class="sheet" role="dialog" aria-modal="true" aria-label="Teilen"><span class="grab"></span>
    <div class="shead"><div style="min-width:0"><b>Teilen</b><small>${esc(h.ti)}</small></div><button class="iconbtn round" data-close style="background:var(--soft)" aria-label="Schließen">${ico("x")}</button></div>
    <button class="big" data-s="link">${ico("share")}Link teilen</button>
    <button class="big light" data-s="text">${ico("text")}Kurzfassung als Text teilen</button></div></div>`;
@@ -881,7 +959,7 @@ function openViewer(id, ctx){
   VW = {list, idx};
   document.body.classList.add("noscroll");
   const ov = document.getElementById("overlay");
-  ov.innerHTML = `<div class="viewer" id="vw" role="dialog" aria-label="Bild"><div class="vtop"><span class="cnt" id="vcnt"></span><span class="ti" id="vti"></span>
+  ov.innerHTML = `<div class="viewer" id="vw" role="dialog" aria-modal="true" aria-label="Bild"><div class="vtop"><span class="cnt" id="vcnt"></span><span class="ti" id="vti"></span>
      <button class="vbtn" data-vclose aria-label="Schließen">${ico("x")}</button></div>
    <div class="vtrack" id="vtrack">${list.map((e,i)=>`<div class="vslide" data-i="${i}"><div class="vbg" data-th="${esc(e.im||e.big)}"></div><img src="${BLANK}" data-src="${esc(e.big)}" alt="${esc(e.ti)}"></div>`).join("")}</div>
    <div class="vbar"><button class="vb" data-vinfo>${ico("info")}Details</button><button class="vb" id="vfav" data-vfav>${ico("heart")}Favorit</button><button class="vb" data-vshare>${ico("share")}Teilen</button></div><button class="vimmx" data-vimmx aria-label="Vollbild beenden">${ico("x")}</button></div>`;
@@ -890,7 +968,7 @@ function openViewer(id, ctx){
   vUpdate();
   let tmo; tr.addEventListener("scroll", () => { clearTimeout(tmo); tmo = setTimeout(() => { const i = Math.round(tr.scrollLeft / tr.clientWidth); if (i!==VW.idx){ VW.idx=i; vUpdate(); } }, 60); }, {passive:true});
   tr.addEventListener("click", () => { if (VW && !VW.imm) setImm(true); });
-  history.pushState({viewer:1}, "");
+  history.pushState({viewer:1, i:IDX}, "");
 }
 function setImm(on, fromPop){
   if (!VW || VW.imm===on) return;
@@ -898,7 +976,7 @@ function setImm(on, fromPop){
   const vw = document.getElementById("vw"), tr = document.getElementById("vtrack");
   vw.classList.toggle("imm", on);
   tr.scrollLeft = VW.idx * tr.clientWidth;
-  if (on) history.pushState({viewer:2}, "");
+  if (on) history.pushState({viewer:2, i:IDX}, "");
   else if (!fromPop) { VW.skipPop = true; history.back(); }
 }
 function vUpdate(){
@@ -918,7 +996,7 @@ document.addEventListener("keydown", ev => {
 function catMenu(){
   const list = location.hash==="#videos" ? E.filter(e=>e.a===S.area&&e.t==="video") : location.hash==="#bilder" ? E.filter(e=>e.a===S.area&&e.t==="image") : E.filter(e=>e.a===S.area&&(S.typ==="all"||e.t===S.typ));
   const c = counts(list); const cats = areaCats().filter(k=>c[k.id]).sort((a,b)=>c[b.id]-c[a.id]);
-  document.getElementById("overlay").innerHTML = `<div class="sheetbg" id="sbg"><div class="sheet" role="dialog" aria-label="Themen"><span class="grab"></span>
+  document.getElementById("overlay").innerHTML = `<div class="sheetbg" id="sbg"><div class="sheet" role="dialog" aria-modal="true" aria-label="Themen"><span class="grab"></span>
    <div class="shead"><b>Themen</b><button class="iconbtn round" data-close style="background:var(--soft)" aria-label="Schließen">${ico("x")}</button></div>
    <div class="catlist">${[{id:"all"}].concat(cats).map(k=>`<button data-cat="${k.id}" class="${S.cat===k.id?"on":""}">${S.cat===k.id?ico("check"):`<span style="width:20px"></span>`}${esc(k.id==="all"?"Alle":catName(k.id))}<small>${c[k.id]||0}</small></button>`).join("")}</div></div></div>`;
   const ov = document.getElementById("overlay");
@@ -927,6 +1005,15 @@ function catMenu(){
 
 /* ================================================================ Router */
 const scrollMem = {};
+/* IDX zählt die Schritte innerhalb der App – „Zurück“ verlässt so nie die Seite, wenn ein Link direkt geöffnet wurde */
+let IDX = (history.state && history.state.i) || 0;
+function goBack(){ if (IDX > 0) return history.back(); const r = route(); location.replace(location.pathname + location.search + (r.startsWith("h/") ? "#hilfe" : "#")); }
+/* Offene Dialoge: Hintergrund sperren, Fokus hinein und danach zurück */
+(() => { const ov = document.getElementById("overlay"); let zurueck = null, offen = false;
+  new MutationObserver(() => { const jetzt = !!ov.firstElementChild; if (jetzt && !offen) zurueck = document.activeElement; if (!jetzt && !offen) return; offen = jetzt;
+    for (const id of ["app","nav"]) document.getElementById(id).inert = jetzt;
+    if (jetzt) { const b = ov.querySelector("[data-close],[data-vclose]"); if (b && !ov.contains(document.activeElement)) b.focus({preventScroll:true}); }
+    else if (zurueck && zurueck.isConnected) zurueck.focus({preventScroll:true}); }).observe(ov, {childList:true}); })();
 function stuckCheck(){ const h = document.getElementById("head"); if (!h) return; const ab = h.nextElementSibling && h.nextElementSibling.classList.contains("areabar") ? h.nextElementSibling : null;
   h.classList.toggle("stuck", ab ? ab.getBoundingClientRect().bottom <= h.offsetHeight + 1 : window.scrollY > 4); }
 window.addEventListener("scroll", stuckCheck, {passive:true});
@@ -1001,17 +1088,41 @@ function showSug(){
 function hideKeyboard(){ const a = document.activeElement; if (a && a.blur) a.blur(); }
 function runSearch(val){
   clearTimeout(QTMO);
-  S.q = String(val||"").trim(); S.limit = 40; S.cat = "all"; S.typ = "all";
-  if (route()) history.pushState(null, "", location.pathname + location.search);
+  S.q = String(val||"").trim(); S.limit = CONFIG.proSeite; S.cat = "all"; S.typ = "all";
+  if (route()) history.pushState({i:++IDX}, "", location.pathname + location.search);
   render(true); window.scrollTo(0, 0); hideKeyboard();
   const b = document.getElementById("sug"); if (b) b.hidden = true;
 }
 const route = () => location.hash.replace(/^#/, "");
+const teil = r => { try { return decodeURIComponent(r.slice(2)); } catch(_) { return r.slice(2); } };
+function titel(r){
+  const x = r.startsWith("e/") ? (BY.get(teil(r))||{}).ti : r.startsWith("h/") ? (HBY.get(teil(r))||{}).ti
+    : {hilfe:"Soforthilfe", themen:"Themen", videos:"Videos", bilder:"Bilder", favoriten:"Favoriten", info:"Über das Lexikon", einstellungen:"Einstellungen"}[r] || (S.q.trim().length>1 ? "Suche: "+S.q.trim() : "");
+  return x ? x + " – " + L.app : L.app;
+}
+/* Seite austauschen. Wird gerade gesucht, bleibt das Suchfeld selbst stehen (sonst stolpert die Handy-Tastatur);
+   sonst bekommt nach dem Neuzeichnen derselbe Knopf wieder den Fokus. */
+function setHtml(app, html, keep){
+  const act = document.activeElement, alt = document.getElementById("head");
+  if (keep && act && act.id === "q" && alt) {
+    const t = document.createElement("template"); t.innerHTML = html;
+    const neu = t.content.querySelector("#head");
+    if (neu) {
+      alt.className = neu.className;
+      const a = alt.querySelector("#qclear"), n = neu.querySelector("#qclear");
+      if (a && !n) a.remove(); else if (!a && n) act.after(n);
+      neu.remove(); while (alt.nextSibling) alt.nextSibling.remove(); app.append(t.content); return;
+    }
+  }
+  const at = keep && act && act !== app && app.contains(act) ? [...act.attributes].find(x => x.name.startsWith("data-")) : null;
+  app.innerHTML = html;
+  if (at) { const b = app.querySelector(`[${at.name}="${CSS.escape(at.value)}"]`); if (b) b.focus({preventScroll:true}); }
+}
 function render(keep){
   const r = route(), app = document.getElementById("app");
   let html, tab = "home"; PAGELIST = null;
-  if (r.startsWith("e/")) { html = pageDetail(decodeURIComponent(r.slice(2))); tab=""; }
-  else if (r.startsWith("h/")) { html = pageHilfeTopic(decodeURIComponent(r.slice(2))); tab="hilfe"; }
+  if (r.startsWith("e/")) { html = pageDetail(teil(r)); tab=""; }
+  else if (r.startsWith("h/")) { html = pageHilfeTopic(teil(r)); tab="hilfe"; }
   else if (r==="hilfe") { html = pageHilfe(); tab="hilfe"; }
   else if (r==="themen") { html = pageTopics(); tab="topics"; }
   else if (r==="videos") { html = pageVideos(); tab="videos"; }
@@ -1020,30 +1131,32 @@ function render(keep){
   else if (r==="info") { html = pageInfo(); tab=""; }
   else if (r==="einstellungen") { html = pageSettings(); tab=""; }
   else html = pageHome();
-  app.innerHTML = html;
+  setHtml(app, html, keep);
+  const detail = r.startsWith("e/") && BY.has(teil(r));
+  document.title = titel(r);
   const nav = document.getElementById("nav");
-  nav.classList.toggle("hidden", r.startsWith("e/"));
-  nav.innerHTML = [["home","#","home"],["hilfe","#hilfe","aid"],["topics","#themen","grid"],["videos","#videos","video"],["images","#bilder","image"],["fav","#favoriten","heart"]].map(n=>
-    `<button data-go="${n[1]}" class="${tab===n[0]?"on":""}"><span class="pill">${ico(n[2])}</span><span>${esc(L.nav[n[0]])}</span></button>`).join("");
+  nav.classList.toggle("hidden", detail);
+  nav.innerHTML = [["home","#","home"],["hilfe","#hilfe","aid"],["topics","#themen","grid"],["videos","#videos","video"],["images","#bilder","image"],["fav","#favoriten","heart"]].filter(n=>MEDIA_OK||n[0]!=="images").map(n=>
+    `<button data-go="${n[1]}" class="${tab===n[0]?"on":""}"${tab===n[0]?' aria-current="page"':""}><span class="pill">${ico(n[2])}</span><span>${esc(L.nav[n[0]])}</span></button>`).join("");
   if (!keep) window.scrollTo(0, scrollMem[r] || 0);
   const ta = document.querySelector("[data-trall]");
   if (ta && window.caches) caches.match("tsuche.js", {ignoreSearch:true}).then(m => { if (m && document.body.contains(ta)) ta.click(); }).catch(() => {});
-  stuckCheck(); topCheck(); document.body.classList.toggle("detailpg", r.startsWith("e/"));
+  stuckCheck(); topCheck(); document.body.classList.toggle("detailpg", detail);
   const chips = document.getElementById("chips"); if (chips) chips.scrollLeft = 0;
-  if (r.startsWith("e/")) { const e = BY.get(decodeURIComponent(r.slice(2)));
+  if (r.startsWith("e/")) { const e = BY.get(teil(r));
     const tq = document.getElementById("trq");
     if (e && tq) { if (TR[e.id]) renderTr(e, ""); else loadScript("transkripte/"+e.id+".js", () => renderTr(e, tq.value));
       tq.oninput = () => renderTr(e, tq.value); } }
   const q = document.getElementById("q");
-  if (q) { q.oninput = () => { showSug(); clearTimeout(QTMO); QTMO = setTimeout(() => { S.q = q.value; S.limit = 40; S.cat="all"; S.typ="all";
-      if (route()) history.pushState(null, "", location.pathname + location.search); const pos=q.selectionStart; render(true); const q2=document.getElementById("q"); q2.focus(); try{q2.setSelectionRange(pos,pos)}catch(_){} showSug(); }, 300); };
+  if (q) { q.oninput = () => { showSug(); clearTimeout(QTMO); QTMO = setTimeout(() => { S.q = q.value; S.limit = CONFIG.proSeite; S.cat="all"; S.typ="all";
+      if (route()) history.pushState({i:++IDX}, "", location.pathname + location.search); render(true); showSug(); }, 300); };
     q.onkeydown = ev => { if (ev.key === "Enter" || ev.keyCode === 13) { ev.preventDefault(); runSearch(q.value); } };
     q.onfocus = showSug;
     q.onblur = () => setTimeout(() => { const b = document.getElementById("sug"), q3 = document.getElementById("q"); if (b && document.activeElement !== q3) b.hidden = true; }, 250);
     const sb = document.getElementById("sug"); if (sb) sb.addEventListener("mousedown", ev => ev.preventDefault()); }
   const hq = document.getElementById("hq");
-  if (hq) { hq.oninput = () => { S.hq = hq.value; const pos=hq.selectionStart; render(true); const h2=document.getElementById("hq"); h2.focus(); try{h2.setSelectionRange(pos,pos)}catch(_){} }; }
-  const ch = document.getElementById("chan"); if (ch) ch.onchange = () => { S.chan = ch.value; S.limit = 40; render(true); };
+  if (hq) hq.oninput = () => { S.hq = hq.value; document.getElementById("hlist").innerHTML = hilfeListeHtml(); };
+  const ch = document.getElementById("chan"); if (ch) ch.onchange = () => { S.chan = ch.value; S.limit = CONFIG.proSeite; render(true); };
 }
 document.addEventListener("click", ev => {
   const t = ev.target.closest("button,a,[data-viewer]"); if (!t) return;
@@ -1054,7 +1167,7 @@ document.addEventListener("click", ev => {
     const e = VW.list[VW.idx];
     if (d.vshare!==undefined) return shareImage(e);
     if (d.vfav!==undefined) { toggleFav(e.id); return vUpdate(); }
-    if (d.vinfo!==undefined) { const id=e.id; closeViewer(true); history.replaceState(null, "", "#e/"+id); render(); return; }
+    if (d.vinfo!==undefined) { const id=e.id; closeViewer(true); history.replaceState({i:++IDX}, "", "#e/"+id); render(); return; }
     return;
   }
   if (d.themeSet) { setTheme(d.themeSet); render(true); return; }
@@ -1064,40 +1177,41 @@ document.addEventListener("click", ev => {
     const h = document.getElementById("copyhint"); if (h) { t.classList.add("ok"); h.innerHTML = ico("check") + "In die Zwischenablage kopiert";
       setTimeout(() => { if (document.body.contains(t)) { t.classList.remove("ok"); h.innerHTML = ico("copy") + "Antippen zum Kopieren"; } }, 2500); } }); return; }
   if (d.sharelex !== undefined) { const url = lexLink();
-    if (navigator.share) navigator.share({title:"Gesundheits-Lexikon", text:"Gesundheits-Lexikon – Wissen aus unseren Gruppen: Soforthilfe, Videos, Artikel und Infografiken", url}).catch(() => {});
+    if (navigator.share) navigator.share({title:"Gesundheits-Lexikon", text:"Gesundheits-Lexikon – Wissen aus unseren Gruppen: Soforthilfe, Videos, Artikel und Bücher", url}).catch(() => {});
     else copyText(url).then(() => toast("Link kopiert")); return; }
   if (d.sug !== undefined) { ev.preventDefault(); return runSearch(d.sug); }
   if (t.id === "qgo") { ev.preventDefault(); const q = document.getElementById("q"); if (!q.value.trim()) { q.focus(); return; } return runSearch(q.value); }
   if (d.viewer) { ev.preventDefault(); return openViewer(d.viewer, d.ctx); }
-  if (d.open) { const e = BY.get(d.open); scrollMem[route()] = window.scrollY; if (e && e.t==="image") return openViewer(e.id, route()==="bilder"?"gal":""); location.hash = "e/" + d.open; return; }
+  if (d.open) { const e = BY.get(d.open); scrollMem[route()] = window.scrollY; if (e && e.t==="image") return openViewer(e.id, route()==="bilder"?"gal":""); scrollMem["e/"+d.open] = 0; location.hash = "e/" + d.open; return; }
   if (d.share) { ev.preventDefault(); return shareEntry(d.share); }
   if (d.sharehilfe) return shareHilfe(d.sharehilfe);
   if (d.catmenu!==undefined) return catMenu();
-  if (d.go !== undefined) { document.getElementById("overlay").innerHTML=""; scrollMem[route()] = window.scrollY; if (d.go!=="#" && !d.go.startsWith("#h/")) S.q=""; if (d.go==="#" && S.q && !route()) { S.q=""; return render(); } location.hash = d.go; if ((d.go==="#"&&!route())||("#"+route())===d.go) window.scrollTo(0,0); return; }
-  if (d.back !== undefined) { if (history.length > 1) history.back(); else location.hash = ""; return; }
-  if (d.area) { S.area = d.area; S.cat = "all"; S.chan=""; S.limit = 40; ls.set("area", S.area); return render(true); }
-  if (d.cat) { document.getElementById("overlay").innerHTML=""; S.cat = d.cat; S.limit = 40; render(true); const c=document.getElementById("chips"); if(c) c.scrollLeft=0; return; }
-  if (d.typ) { S.typ = d.typ; S.limit = 40; return render(true); }
+  if (d.go !== undefined) { document.getElementById("overlay").innerHTML=""; scrollMem[route()] = window.scrollY; if (d.go!=="#" && !d.go.startsWith("#h/")) S.q=""; if (d.go==="#" && S.q && !route()) { S.q=""; return render(); } scrollMem[d.go.slice(1)] = 0; location.hash = d.go; if ((d.go==="#"&&!route())||("#"+route())===d.go) window.scrollTo(0,0); return; }
+  if (d.back !== undefined) return goBack();
+  if (d.area) { S.area = d.area; S.cat = "all"; S.chan=""; S.limit = CONFIG.proSeite; ls.set("area", S.area); return render(true); }
+  if (d.cat) { document.getElementById("overlay").innerHTML=""; S.cat = d.cat; S.limit = CONFIG.proSeite; render(true); const c=document.getElementById("chips"); if(c) c.scrollLeft=0; return; }
+  if (d.typ) { S.typ = d.typ; S.limit = CONFIG.proSeite; return render(true); }
   if (d.sort !== undefined) { S.sort = S.sort==="new" ? "old" : "new"; return render(true); }
-  if (d.more !== undefined) { S.limit += 40; return render(true); }
-  if (d.topic) { const c = CAT.get(d.topic); if (c) { S.area = c.area; S.cat = c.id; S.typ="all"; S.q=""; S.limit=40; ls.set("area", S.area); } location.hash = ""; render(); window.scrollTo(0,0); return; }
-  if (d.q) { S.q = d.q; S.cat = "all"; S.typ="all"; location.hash = ""; render(); window.scrollTo(0,0); return; }
+  if (d.more !== undefined) { S.limit += CONFIG.proSeite; return render(true); }
+  if (d.topic) { const c = CAT.get(d.topic); if (c) { S.area = c.area; S.cat = c.id; S.typ="all"; S.q=""; S.limit=CONFIG.proSeite; ls.set("area", S.area); } scrollMem[""] = 0; location.hash = ""; render(); window.scrollTo(0,0); return; }
+  if (d.q) { S.q = d.q; S.cat = "all"; S.typ="all"; S.limit=CONFIG.proSeite; scrollMem[""] = 0; location.hash = ""; render(); window.scrollTo(0,0); return; }
   if (d.fav) { toggleFav(d.fav); return render(true); }
   if (d.view) { const [k,v] = d.view.split(":"); VIEW[k] = v; ls.set("views", VIEW); return render(true); }
   if (d.fcat) { S.fcat = d.fcat; return render(true); }
   if (d.ftyp) { S.ftyp = d.ftyp; return render(true); }
   if (d.fs) { S.fs = +d.fs; ls.set("fs", S.fs); document.documentElement.style.setProperty("--fs", S.fs); return render(true); }
   if (d.trall !== undefined) { t.textContent = "Transkripte werden geladen …"; t.disabled = true; loadScript("tsuche.js", () => { const b=document.getElementById("trhits"); if (b) b.innerHTML = window.LEX_TI ? trHitsHtml(terms(S.q)) : `<div class="empty">Die Transkripte sind nur in der gespeicherten Offline-Version enthalten.</div>`; }); return; }
-  if (t.id === "qclear") { S.q = ""; return render(true); }
+  if (t.id === "qclear") { ev.preventDefault(); clearTimeout(QTMO); S.q = ""; const q = document.getElementById("q"); q.value = ""; q.focus(); return render(true); }
 });
 function toggleFav(id){ S.fav.has(id) ? S.fav.delete(id) : S.fav.add(id); ls.set("saved", [...S.fav]); if (S.fav.has(id)) offlineMerken([id]); }
 /* Favoriten-Bilder für offline vorladen (der Service Worker speichert sie) */
 function offlineMerken(ids){ ids.forEach(id => { const e = BY.get(id); if (!e) return; [e.im, e.t==="image" ? e.big : null].filter(Boolean).forEach(u => fetch(u).catch(()=>{})); }); }
-document.addEventListener("change", ev => { if (ev.target.id === "lexurl") { S.lexUrl = ev.target.value.trim(); ls.set("lexUrl", S.lexUrl); toast("Gespeichert"); } });
-window.addEventListener("hashchange", () => { if (!VW) document.getElementById("overlay").innerHTML = ""; render(); });
+window.addEventListener("hashchange", () => { if (!VW) document.getElementById("overlay").innerHTML = ""; 
+  if (history.state && history.state.i !== undefined) IDX = history.state.i; else history.replaceState({i:++IDX}, "");
+  render(); if (!VW) document.getElementById("app").focus({preventScroll:true}); });
 window.addEventListener("popstate", () => { if (!VW) return; if (VW.skipPop) { VW.skipPop = false; return; } if (VW.imm) setImm(false, true); else closeViewer(true); });
 (function(){ let reload=false; try{ const n=performance.getEntriesByType("navigation")[0]; reload = n ? n.type==="reload" : performance.navigation.type===1; }catch(_){}
-  const r = route(); if (r && (reload || !/^(e|h)\//.test(r))) history.replaceState(null, "", location.pathname + location.search); })();
+  const r = route(); if (r && (reload || !/^(e|h)\//.test(r))) history.replaceState(history.state, "", location.pathname + location.search); })();
 render();
 
 /* ---------- App (PWA): Offline-Speicher, Installation ---------- */
