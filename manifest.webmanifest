@@ -1,7 +1,7 @@
 {
   "name": "Gesundheits-Lexikon",
   "short_name": "Lexikon",
-  "description": "Wissen aus unseren Gruppen – Soforthilfe, Videos, Artikel und Infografiken",
+  "description": "Wissen aus unseren Gruppen – Soforthilfe, Videos, Artikel und Bücher",
   "lang": "de",
   "start_url": "./",
   "scope": "./",
